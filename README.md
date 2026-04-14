@@ -1,36 +1,168 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SkillGraph – Team Skill Matrix
 
-## Getting Started
+SkillGraph is an interactive web application built using Next.js and Cytoscape.js to visualize relationships between team members and their skills along with proficiency levels.
 
-First, run the development server:
+---
+
+# Live Demo
+
+https://skill-graph-gamma.vercel.app/
+
+---
+
+# How to Run the Project Locally
+
+Follow the steps below to set up and run the project on your system.
+
+## 1. Clone the Repository
+
+```bash
+git clone https://github.com/shoryataneja/SkillGraph.git
+cd SkillGraph
+```
+
+## 2. Install Dependencies
+
+Make sure Node.js (version 16 or higher) is installed.
+
+```bash
+npm install
+```
+
+## 3. Start the Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 4. Open the Application
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Open your browser and go to:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+http://localhost:3000
+```
 
-## Learn More
+## 5. Build for Production (Optional)
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+npm start
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# Features (Assignment Requirements)
 
-## Deploy on Vercel
+The following features are implemented as per the assignment:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+* Visualization of relationships between people and skills using a graph
+* Representation of proficiency levels:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+  * Learning (yellow)
+  * Familiar (blue)
+  * Expert (green)
+* Color-coded edges based on proficiency
+* Ability to add:
+
+  * Person
+  * Skill
+  * Connection
+* Ability to edit:
+
+  * Person details (name and role)
+  * Skill details
+* Ability to delete:
+
+  * People, skills, and connections
+* Interactive graph using Cytoscape.js
+* Side panel displaying:
+
+  * Total people, skills, and connections
+  * Most common skill
+  * Top contributor
+* Preloaded dataset from provided CSV
+* Data persistence using localStorage
+
+---
+
+# Additional Features
+
+The following features have been implemented beyond the assignment requirements:
+
+## Layout Controls
+
+* Toggle between horizontal and vertical graph layouts
+
+## Graph Interaction
+
+* Node hover highlighting
+* Connected nodes and edges are emphasized
+* Unrelated elements are dimmed for better focus
+
+## Filtering
+
+* Filter connections based on proficiency:
+
+  * All
+  * Expert
+  * Familiar
+  * Learning
+
+## Editing Enhancements
+
+* Side panel for editing person and skill details
+* Add and remove skills directly from the person panel
+* Add and remove people from the skill panel
+
+## UI Improvements
+
+* Clean and consistent layout
+* Improved spacing and readability
+* Smooth transitions and hover effects
+
+## Theming
+
+* Dark mode and light mode support
+* Consistent theming across:
+
+  * Navbar
+  * Sidebar
+  * Graph
+  * Buttons
+  * Filters
+
+## Data Handling
+
+* Default dataset loaded on first visit
+* All changes stored in localStorage
+* Data persists after page refresh
+
+## Graph Improvements
+
+* Curved edges for better readability
+* Edge thickness varies based on proficiency
+* Improved node spacing to reduce clutter
+
+---
+
+# Tech Stack
+
+* Next.js (React with TypeScript)
+* Cytoscape.js for graph visualization
+* Tailwind CSS for styling
+* Browser localStorage for persistence
+
+---
+
+# Notes
+
+* This is a frontend-only application
+* No backend or database is used
+* All data is stored locally in the browser
+
+---
+
+# Author
+
+Shorya Taneja

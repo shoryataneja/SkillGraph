@@ -1,26 +1,69 @@
 @import "tailwindcss";
 
+* {
+  box-sizing: border-box;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+/* ── Dark theme (default) ── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+
+  --bg-base:        #0d1117;
+  --bg-canvas:      #0f172a;
+  --bg-panel:       #0d1117;
+  --bg-input:       #1e293b;
+  --bg-hover:       #1e293b;
+  --bg-btn:         #1e293b;
+  --border:         #2d3748;
+  --border-subtle:  #1e293b;
+
+  --text-primary:   #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted:     #64748b;
+  --text-faint:     #475569;
+
+  --cy-bg:          #0f172a;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ── Light theme ── */
+.light {
+  color-scheme: light;
+
+  --bg-base:        #f8fafc;
+  --bg-canvas:      #f1f5f9;
+  --bg-panel:       #ffffff;
+  --bg-input:       #ffffff;
+  --bg-hover:       #e2e8f0;
+  --bg-btn:         #e2e8f0;
+  --border:         #cbd5e1;
+  --border-subtle:  #e2e8f0;
+
+  --text-primary:   #0f172a;
+  --text-secondary: #334155;
+  --text-muted:     #64748b;
+  --text-faint:     #94a3b8;
+
+  --cy-bg:          #f1f5f9;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Inputs and selects inherit theme */
+input, select, textarea {
+  color-scheme: inherit;
 }
+
+/* Custom scrollbar */
+::-webkit-scrollbar        { width: 4px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: var(--border); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
